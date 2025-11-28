@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TikTok Downloader</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 350px;
+    text-align: center;
+  }
+  h2 {
+    margin-bottom: 20px;
+  }
+  input {
+    width: 90%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+  }
+  button {
+    padding: 10px 20px;
+    background: #007bff;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #005fcc;
+  }
+  #result {
+    margin-top: 20px;
+  }
+  a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h2>TikTok Downloader</h2>
+    <input id="url" placeholder="Paste TikTok link here..." />
+    <button onclick="download()">Download</button>
+    <div id="result"></div>
+  </div>
+
+<script>
+async function download() {
+  const url = document.getElementById("url").value;
+  const res = await fetch(`/api/download?url=${encodeURIComponent(url)}`);
+  const data = await res.json();
+
+  if (data.download) {
+    document.getElementById("result").innerHTML =
+      `<a href="${data.download}" target="_blank">Download Video</a>`;
+  } else {
+    document.getElementById("result").innerHTML = "Invalid link.";
+  }
+}
+</script>
+</body>
+</html>
